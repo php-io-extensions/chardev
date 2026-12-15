@@ -1,0 +1,59 @@
+{
+    "name": "php-io-extensions/chardev",
+    "type": "php-ext",
+    "description": "1:1 PHP bindings of the Linux character device requests that have no library: spidev, i2c-dev, fbdev, dma-heap and dma-buf",
+    "keywords": [
+        "chardev",
+        "spidev",
+        "i2c-dev",
+        "spi",
+        "i2c",
+        "framebuffer",
+        "dma-buf",
+        "linux",
+        "php-ext"
+    ],
+    "license": "MIT",
+    "version": "0.11.0",
+    "authors": [
+        {
+            "name": "Project Saturn Studios, LLC",
+            "email": "info@projectsaturnstudios.com"
+        }
+    ],
+    "require": {
+        "php": ">=8.4"
+    },
+    "require-dev": {
+        "pestphp/pest": "^4.0"
+    },
+    "config": {
+        "allow-plugins": {
+            "pestphp/pest-plugin": true
+        }
+    },
+    "extra": {
+        "branch-alias": {
+            "dev-main": "0.11.x-dev"
+        }
+    },
+    "php-ext": {
+        "extension-name": "chardev",
+        "priority": 30,
+        "support-zts": true,
+        "support-nts": true,
+        "os-families": [
+            "linux"
+        ],
+        "configure-options": [
+            {
+                "name": "enable-chardev",
+                "description": "Enable the chardev extension",
+                "needs-value": false
+            }
+        ]
+    },
+    "suggest": {
+        "ext-posi": "Opens the devices and maps their memory; the tests use its native memory"
+    }
+}

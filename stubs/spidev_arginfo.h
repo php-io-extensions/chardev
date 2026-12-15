@@ -1,0 +1,161 @@
+/* This is a generated file, edit the .stub.php file instead.
+ * Stub hash: 2bc3c46c1a0cf4465bd0d3553e3cfb59a489b7b1 */
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_Chardev_SPI_IOC_MESSAGE, 0, 2, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(0, fd, IS_LONG, 0)
+	ZEND_ARG_OBJ_INFO(0, transfers, Chardev\\SpiTransfers, 0)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_Chardev_SPI_IOC_RD_MODE, 0, 2, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(0, fd, IS_LONG, 0)
+	ZEND_ARG_INFO(1, value)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_Chardev_SPI_IOC_WR_MODE, 0, 2, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(0, fd, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(0, value, IS_LONG, 0)
+ZEND_END_ARG_INFO()
+
+#define arginfo_Chardev_SPI_IOC_RD_LSB_FIRST arginfo_Chardev_SPI_IOC_RD_MODE
+
+#define arginfo_Chardev_SPI_IOC_WR_LSB_FIRST arginfo_Chardev_SPI_IOC_WR_MODE
+
+#define arginfo_Chardev_SPI_IOC_RD_BITS_PER_WORD arginfo_Chardev_SPI_IOC_RD_MODE
+
+#define arginfo_Chardev_SPI_IOC_WR_BITS_PER_WORD arginfo_Chardev_SPI_IOC_WR_MODE
+
+#define arginfo_Chardev_SPI_IOC_RD_MAX_SPEED_HZ arginfo_Chardev_SPI_IOC_RD_MODE
+
+#define arginfo_Chardev_SPI_IOC_WR_MAX_SPEED_HZ arginfo_Chardev_SPI_IOC_WR_MODE
+
+#define arginfo_Chardev_SPI_IOC_RD_MODE32 arginfo_Chardev_SPI_IOC_RD_MODE
+
+#define arginfo_Chardev_SPI_IOC_WR_MODE32 arginfo_Chardev_SPI_IOC_WR_MODE
+
+ZEND_BEGIN_ARG_INFO_EX(arginfo_class_Chardev_SpiTransfers___construct, 0, 0, 1)
+	ZEND_ARG_TYPE_INFO(0, count, IS_LONG, 0)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_Chardev_SpiTransfers_set, 0, 11, IS_VOID, 0)
+	ZEND_ARG_TYPE_INFO(0, index, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(0, tx_buf, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(0, rx_buf, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(0, len, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(0, speed_hz, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(0, delay_usecs, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(0, bits_per_word, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(0, cs_change, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(0, tx_nbits, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(0, rx_nbits, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(0, word_delay_usecs, IS_LONG, 0)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_Chardev_SpiTransfers_bytes, 0, 2, IS_VOID, 0)
+	ZEND_ARG_TYPE_INFO(0, index, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(0, bytes, IS_STRING, 0)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_Chardev_SpiTransfers_reads, 0, 2, IS_VOID, 0)
+	ZEND_ARG_TYPE_INFO(0, index, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(0, length, IS_LONG, 0)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_class_Chardev_SpiTransfers_received, 0, 1, IS_STRING, 1)
+	ZEND_ARG_TYPE_INFO(0, index, IS_LONG, 0)
+ZEND_END_ARG_INFO()
+
+ZEND_FUNCTION(Chardev_SPI_IOC_MESSAGE);
+ZEND_FUNCTION(Chardev_SPI_IOC_RD_MODE);
+ZEND_FUNCTION(Chardev_SPI_IOC_WR_MODE);
+ZEND_FUNCTION(Chardev_SPI_IOC_RD_LSB_FIRST);
+ZEND_FUNCTION(Chardev_SPI_IOC_WR_LSB_FIRST);
+ZEND_FUNCTION(Chardev_SPI_IOC_RD_BITS_PER_WORD);
+ZEND_FUNCTION(Chardev_SPI_IOC_WR_BITS_PER_WORD);
+ZEND_FUNCTION(Chardev_SPI_IOC_RD_MAX_SPEED_HZ);
+ZEND_FUNCTION(Chardev_SPI_IOC_WR_MAX_SPEED_HZ);
+ZEND_FUNCTION(Chardev_SPI_IOC_RD_MODE32);
+ZEND_FUNCTION(Chardev_SPI_IOC_WR_MODE32);
+ZEND_METHOD(Chardev_SpiTransfers, __construct);
+ZEND_METHOD(Chardev_SpiTransfers, set);
+ZEND_METHOD(Chardev_SpiTransfers, bytes);
+ZEND_METHOD(Chardev_SpiTransfers, reads);
+ZEND_METHOD(Chardev_SpiTransfers, received);
+
+static const zend_function_entry ext_functions[] = {
+	ZEND_RAW_FENTRY(ZEND_NS_NAME("Chardev", "SPI_IOC_MESSAGE"), zif_Chardev_SPI_IOC_MESSAGE, arginfo_Chardev_SPI_IOC_MESSAGE, 0, NULL, NULL)
+	ZEND_RAW_FENTRY(ZEND_NS_NAME("Chardev", "SPI_IOC_RD_MODE"), zif_Chardev_SPI_IOC_RD_MODE, arginfo_Chardev_SPI_IOC_RD_MODE, 0, NULL, NULL)
+	ZEND_RAW_FENTRY(ZEND_NS_NAME("Chardev", "SPI_IOC_WR_MODE"), zif_Chardev_SPI_IOC_WR_MODE, arginfo_Chardev_SPI_IOC_WR_MODE, 0, NULL, NULL)
+	ZEND_RAW_FENTRY(ZEND_NS_NAME("Chardev", "SPI_IOC_RD_LSB_FIRST"), zif_Chardev_SPI_IOC_RD_LSB_FIRST, arginfo_Chardev_SPI_IOC_RD_LSB_FIRST, 0, NULL, NULL)
+	ZEND_RAW_FENTRY(ZEND_NS_NAME("Chardev", "SPI_IOC_WR_LSB_FIRST"), zif_Chardev_SPI_IOC_WR_LSB_FIRST, arginfo_Chardev_SPI_IOC_WR_LSB_FIRST, 0, NULL, NULL)
+	ZEND_RAW_FENTRY(ZEND_NS_NAME("Chardev", "SPI_IOC_RD_BITS_PER_WORD"), zif_Chardev_SPI_IOC_RD_BITS_PER_WORD, arginfo_Chardev_SPI_IOC_RD_BITS_PER_WORD, 0, NULL, NULL)
+	ZEND_RAW_FENTRY(ZEND_NS_NAME("Chardev", "SPI_IOC_WR_BITS_PER_WORD"), zif_Chardev_SPI_IOC_WR_BITS_PER_WORD, arginfo_Chardev_SPI_IOC_WR_BITS_PER_WORD, 0, NULL, NULL)
+	ZEND_RAW_FENTRY(ZEND_NS_NAME("Chardev", "SPI_IOC_RD_MAX_SPEED_HZ"), zif_Chardev_SPI_IOC_RD_MAX_SPEED_HZ, arginfo_Chardev_SPI_IOC_RD_MAX_SPEED_HZ, 0, NULL, NULL)
+	ZEND_RAW_FENTRY(ZEND_NS_NAME("Chardev", "SPI_IOC_WR_MAX_SPEED_HZ"), zif_Chardev_SPI_IOC_WR_MAX_SPEED_HZ, arginfo_Chardev_SPI_IOC_WR_MAX_SPEED_HZ, 0, NULL, NULL)
+	ZEND_RAW_FENTRY(ZEND_NS_NAME("Chardev", "SPI_IOC_RD_MODE32"), zif_Chardev_SPI_IOC_RD_MODE32, arginfo_Chardev_SPI_IOC_RD_MODE32, 0, NULL, NULL)
+	ZEND_RAW_FENTRY(ZEND_NS_NAME("Chardev", "SPI_IOC_WR_MODE32"), zif_Chardev_SPI_IOC_WR_MODE32, arginfo_Chardev_SPI_IOC_WR_MODE32, 0, NULL, NULL)
+	ZEND_FE_END
+};
+
+static const zend_function_entry class_Chardev_SpiTransfers_methods[] = {
+	ZEND_ME(Chardev_SpiTransfers, __construct, arginfo_class_Chardev_SpiTransfers___construct, ZEND_ACC_PUBLIC)
+	ZEND_ME(Chardev_SpiTransfers, set, arginfo_class_Chardev_SpiTransfers_set, ZEND_ACC_PUBLIC)
+	ZEND_ME(Chardev_SpiTransfers, bytes, arginfo_class_Chardev_SpiTransfers_bytes, ZEND_ACC_PUBLIC)
+	ZEND_ME(Chardev_SpiTransfers, reads, arginfo_class_Chardev_SpiTransfers_reads, ZEND_ACC_PUBLIC)
+	ZEND_ME(Chardev_SpiTransfers, received, arginfo_class_Chardev_SpiTransfers_received, ZEND_ACC_PUBLIC)
+	ZEND_FE_END
+};
+
+static void register_spidev_symbols(int module_number)
+{
+	REGISTER_LONG_CONSTANT("Chardev\\SPI_CPHA", SPI_CPHA, CONST_PERSISTENT);
+	REGISTER_LONG_CONSTANT("Chardev\\SPI_CPOL", SPI_CPOL, CONST_PERSISTENT);
+	REGISTER_LONG_CONSTANT("Chardev\\SPI_MODE_0", SPI_MODE_0, CONST_PERSISTENT);
+	REGISTER_LONG_CONSTANT("Chardev\\SPI_MODE_1", SPI_MODE_1, CONST_PERSISTENT);
+	REGISTER_LONG_CONSTANT("Chardev\\SPI_MODE_2", SPI_MODE_2, CONST_PERSISTENT);
+	REGISTER_LONG_CONSTANT("Chardev\\SPI_MODE_3", SPI_MODE_3, CONST_PERSISTENT);
+	REGISTER_LONG_CONSTANT("Chardev\\SPI_MODE_X_MASK", SPI_MODE_X_MASK, CONST_PERSISTENT);
+	REGISTER_LONG_CONSTANT("Chardev\\SPI_CS_HIGH", SPI_CS_HIGH, CONST_PERSISTENT);
+	REGISTER_LONG_CONSTANT("Chardev\\SPI_LSB_FIRST", SPI_LSB_FIRST, CONST_PERSISTENT);
+	REGISTER_LONG_CONSTANT("Chardev\\SPI_3WIRE", SPI_3WIRE, CONST_PERSISTENT);
+	REGISTER_LONG_CONSTANT("Chardev\\SPI_LOOP", SPI_LOOP, CONST_PERSISTENT);
+	REGISTER_LONG_CONSTANT("Chardev\\SPI_NO_CS", SPI_NO_CS, CONST_PERSISTENT);
+	REGISTER_LONG_CONSTANT("Chardev\\SPI_READY", SPI_READY, CONST_PERSISTENT);
+	REGISTER_LONG_CONSTANT("Chardev\\SPI_TX_DUAL", SPI_TX_DUAL, CONST_PERSISTENT);
+	REGISTER_LONG_CONSTANT("Chardev\\SPI_TX_QUAD", SPI_TX_QUAD, CONST_PERSISTENT);
+	REGISTER_LONG_CONSTANT("Chardev\\SPI_RX_DUAL", SPI_RX_DUAL, CONST_PERSISTENT);
+	REGISTER_LONG_CONSTANT("Chardev\\SPI_RX_QUAD", SPI_RX_QUAD, CONST_PERSISTENT);
+#if defined(SPI_CS_WORD)
+	REGISTER_LONG_CONSTANT("Chardev\\SPI_CS_WORD", SPI_CS_WORD, CONST_PERSISTENT);
+#endif
+#if defined(SPI_TX_OCTAL)
+	REGISTER_LONG_CONSTANT("Chardev\\SPI_TX_OCTAL", SPI_TX_OCTAL, CONST_PERSISTENT);
+#endif
+#if defined(SPI_RX_OCTAL)
+	REGISTER_LONG_CONSTANT("Chardev\\SPI_RX_OCTAL", SPI_RX_OCTAL, CONST_PERSISTENT);
+#endif
+#if defined(SPI_3WIRE_HIZ)
+	REGISTER_LONG_CONSTANT("Chardev\\SPI_3WIRE_HIZ", SPI_3WIRE_HIZ, CONST_PERSISTENT);
+#endif
+#if defined(SPI_RX_CPHA_FLIP)
+	REGISTER_LONG_CONSTANT("Chardev\\SPI_RX_CPHA_FLIP", SPI_RX_CPHA_FLIP, CONST_PERSISTENT);
+#endif
+#if defined(SPI_MOSI_IDLE_LOW)
+	REGISTER_LONG_CONSTANT("Chardev\\SPI_MOSI_IDLE_LOW", SPI_MOSI_IDLE_LOW, CONST_PERSISTENT);
+#endif
+#if defined(SPI_MOSI_IDLE_HIGH)
+	REGISTER_LONG_CONSTANT("Chardev\\SPI_MOSI_IDLE_HIGH", SPI_MOSI_IDLE_HIGH, CONST_PERSISTENT);
+#endif
+#if defined(SPI_MODE_USER_MASK)
+	REGISTER_LONG_CONSTANT("Chardev\\SPI_MODE_USER_MASK", SPI_MODE_USER_MASK, CONST_PERSISTENT);
+#endif
+}
+
+static zend_class_entry *register_class_Chardev_SpiTransfers(void)
+{
+	zend_class_entry ce, *class_entry;
+
+	INIT_NS_CLASS_ENTRY(ce, "Chardev", "SpiTransfers", class_Chardev_SpiTransfers_methods);
+	class_entry = zend_register_internal_class_with_flags(&ce, NULL, ZEND_ACC_FINAL|ZEND_ACC_NO_DYNAMIC_PROPERTIES|ZEND_ACC_NOT_SERIALIZABLE);
+
+	return class_entry;
+}

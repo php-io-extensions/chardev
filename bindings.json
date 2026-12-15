@@ -1,0 +1,13 @@
+{
+  "symbols": {},
+  "glue": {
+    "Chardev\\SpiTransfers": { "methods": ["__construct", "set", "bytes", "reads", "received"] },
+    "Chardev\\I2cMessages": { "methods": ["__construct", "set", "bytes", "reads", "received", "copy"] }
+  },
+  "helpers": {
+    "marshal": ["phpcd_range", "phpcd_fd", "phpcd_u32", "phpcd_u16", "phpcd_u8", "phpcd_index", "phpcd_fields_in", "phpcd_spi_len"],
+    "translate": []
+  },
+  "sites": {},
+  "typemap": {}
+}
