@@ -21,7 +21,7 @@ static zend_object_handlers phpcd_spi_handlers;
 
 static zend_always_inline phpcd_spi *phpcd_spi_from(zend_object *obj)
 {
-	return (phpcd_spi *) ((char *) obj - XtOffsetOf(phpcd_spi, std));
+	return (phpcd_spi *) ((char *) obj - offsetof(phpcd_spi, std));
 }
 
 static zend_object *phpcd_spi_create(zend_class_entry *ce)
@@ -427,5 +427,5 @@ void phpcd_register_spidev(int module_number)
 	register_spidev_symbols(module_number);
 	phpcd_ce_spi = register_class_Chardev_SpiTransfers();
 	phpcd_ce_spi->create_object = phpcd_spi_create;
-	phpcd_no_clone(&phpcd_spi_handlers, XtOffsetOf(phpcd_spi, std), phpcd_spi_free);
+	phpcd_no_clone(&phpcd_spi_handlers, offsetof(phpcd_spi, std), phpcd_spi_free);
 }

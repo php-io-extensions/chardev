@@ -4,7 +4,7 @@ okf_version: "0.2"
 
 # ext-chardev
 
-Linux character device requests that have no C library, bound 1:1. Version 0.11.0. Linux only.
+Linux character device requests that have no C library, bound 1:1. Version 0.12.0. Linux only.
 
 # API
 

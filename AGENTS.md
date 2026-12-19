@@ -8,6 +8,6 @@
 6. **The stub is the declaration.** Edit `stubs/*.stub.php`, regenerate with `php84 /opt/homebrew/opt/php@8.4/lib/php/build/gen_stub.php stubs`, commit both. Never hand-edit `*_arginfo.h`. One `src/<group>.c` per stub.
 7. **Constants come from the headers** through `@cvalue`. One that an older header lacks sits inside `#ifdef`.
 8. **Build** on Linux: `bash install-debian-trixie.sh`. A Mac cannot compile this extension. No warnings from `src/`, on NTS and ZTS.
-9. **Tests are Pest v4.** A test that drives a bus runs only on the device an environment variable names, since anything may be wired to it. Nothing in the suite blanks or pans a display.
+9. **Tests are Pest v5.** A test that drives a bus runs only on the device an environment variable names, since anything may be wired to it. Nothing in the suite blanks or pans a display.
 10. **Durable facts go in `.okf`.** Update the concept, bump its `generated.at`, append `.okf/log.md`.
-11. **Version** is `PHP_CHARDEV_VERSION` in `php_chardev.h`: 0.11.0. It moves with `composer.json`, and only past a published tag.
+11. **Version** is `PHP_CHARDEV_VERSION` in `php_chardev.h`: 0.12.0. It moves with `composer.json`, and only past a published tag.

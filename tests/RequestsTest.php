@@ -43,9 +43,21 @@ it('answers -1 and keeps the errno when the descriptor is not that device', func
 ]);
 
 it('refuses a value that does not fit the C type', function (): void {
-    expect(fn () => C\SPI_IOC_WR_MODE(0, 256))->toThrow(ValueError::class, 'Argument #2 ($value) must be between 0 and 255')
-        ->and(fn () => C\SPI_IOC_WR_MAX_SPEED_HZ(0, 2 ** 32))->toThrow(ValueError::class, 'must be between 0 and 4294967295')
-        ->and(fn () => C\I2C_FUNCS(2 ** 40, $funcs))->toThrow(ValueError::class, 'Argument #1 ($fd)');
+    expect(fn () => C\SPI_IOC_WR_MODE(0, 256))->toThrow(ValueError::class, 'Argument #2 ($value) must be between 0 and 255');
+
+    if (PHP_INT_SIZE > 4) {
+        expect(fn () => C\SPI_IOC_WR_MAX_SPEED_HZ(0, 2 ** 32))->toThrow(ValueError::class, 'must be between 0 and 4294967295')
+            ->and(fn () => C\I2C_FUNCS(2 ** 40, $funcs))->toThrow(ValueError::class, 'Argument #1 ($fd)');
+
+        return;
+    }
+
+    // A 32-bit PHP int is a C int and holds a __u32 by its bits, so both calls reach the kernel,
+    // which has no such descriptor.
+    expect(C\SPI_IOC_WR_MAX_SPEED_HZ(-1, -1))->toBe(-1)
+        ->and(C\errno())->toBe(9) // EBADF
+        ->and(C\I2C_FUNCS(PHP_INT_MAX, $funcs))->toBe(-1)
+        ->and(C\errno())->toBe(9);
 });
 
 it('takes a string or null as SMBus data, no longer than the union', function (): void {

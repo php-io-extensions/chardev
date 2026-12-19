@@ -30,14 +30,20 @@ bool phpcd_fd(zend_long value, int *out)
 	return true;
 }
 
+/* Where a PHP int is 32 bits it holds every __u32 by its bits, so nothing is refused there. */
 bool phpcd_u32(zend_long value, uint32_t arg_num, __u32 *out)
 {
+#if SIZEOF_ZEND_LONG > 4
 	zend_long v;
 
 	if (!phpcd_range(value, arg_num, (zend_long) UINT32_MAX, "", &v)) {
 		return false;
 	}
 	*out = (__u32) v;
+#else
+	(void) arg_num;
+	*out = (__u32) value;
+#endif
 	return true;
 }
 
@@ -103,7 +109,12 @@ bool phpcd_fields_in(zend_object *obj, uint32_t arg_num, const phpcd_field *fiel
 			memcpy(at, &v, sizeof(v));
 			continue;
 		}
+#if SIZEOF_ZEND_LONG > 4
 		if (value < 0 || value > (fields[i].size == 2 ? (zend_long) UINT16_MAX : (zend_long) UINT32_MAX)) {
+#else
+		/* A 32-bit PHP int holds every 4-byte field by its bits. */
+		if (fields[i].size == 2 && (value < 0 || value > (zend_long) UINT16_MAX)) {
+#endif
 			zend_argument_value_error(arg_num, "property $%s does not fit its %zu-byte field", fields[i].name, fields[i].size);
 			return false;
 		}

@@ -1,5 +1,13 @@
 # Log
 
+## 2026-12-18
+
+* **PHP 8.6**: the object offset is taken with C's `offsetof`. PHP 8.6 removed the `XtOffsetOf` macro, so `src/` did not compile there.
+* **32-bit PHP**: every `__u32` argument and 4-byte struct field was refused on `armhf` ("must be between 0 and -1"), because the bound was `(zend_long) UINT32_MAX`, which is -1 where `zend_long` is 32 bits. `phpcd_u32()` and the field writer in `src/runtime.c` take the value by its bits there, as ext-drm does; on a 64-bit PHP the checks are unchanged. The range test asserts the refusal on 64-bit and the kernel's answer on 32-bit.
+* **Version**: 0.12.0 in `composer.json` and `PHP_CHARDEV_VERSION` (`php_chardev.h`); `branch-alias` `dev-main` is `0.12.x-dev`. No API or behaviour change in this step.
+* **Tests**: Pest v5, since Pest v4 does not install on PHP 8.6.
+* **CI**: builds and tests PHP 8.6 beside 8.4 and 8.5; `.github/workflows/apt.yml` asks `php-io-extensions/apt` to build and publish a pushed `v*` tag.
+
 ## 2026-12-14
 
 * Bundle created with ext-chardev 0.11.0: 27 of the 47 requests in spidev, i2c-dev, fb, dma-heap and dma-buf's headers. [requests](api/requests.md), [buffers](architecture/buffers.md), [build](runbooks/build.md).

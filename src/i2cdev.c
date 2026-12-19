@@ -17,7 +17,7 @@ static zend_object_handlers phpcd_i2c_handlers;
 
 static zend_always_inline phpcd_i2c *phpcd_i2c_from(zend_object *obj)
 {
-	return (phpcd_i2c *) ((char *) obj - XtOffsetOf(phpcd_i2c, std));
+	return (phpcd_i2c *) ((char *) obj - offsetof(phpcd_i2c, std));
 }
 
 static zend_object *phpcd_i2c_create(zend_class_entry *ce)
@@ -379,5 +379,5 @@ void phpcd_register_i2cdev(int module_number)
 	register_i2cdev_symbols(module_number);
 	phpcd_ce_i2c = register_class_Chardev_I2cMessages();
 	phpcd_ce_i2c->create_object = phpcd_i2c_create;
-	phpcd_no_clone(&phpcd_i2c_handlers, XtOffsetOf(phpcd_i2c, std), phpcd_i2c_free);
+	phpcd_no_clone(&phpcd_i2c_handlers, offsetof(phpcd_i2c, std), phpcd_i2c_free);
 }
